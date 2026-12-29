@@ -20,10 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README documenting installation, that no coding agent is bundled, and how to
   update the pin.
 - A CI workflow running `nix flake check` on every push and pull request, scoped
-  to `x86_64-linux`, and a scheduled job that fails when the pin falls behind
-  upstream.
+  to `x86_64-linux`, and a scheduled job that reports when the pin falls behind
+  upstream without failing the run (`continue-on-error`), so a fresh upstream
+  release shows as a neutral check until the pin is bumped.
 
 ### Changed
 
+- The pin moved from 0.18.0 to 0.39.3 (hash and tarball version verified by
+  `scripts/update.sh`).
 - `nix flake check` now builds the package and verifies that it reports the
   pinned version, replacing the placeholder coverage check from project setup.

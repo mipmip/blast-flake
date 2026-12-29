@@ -27,6 +27,9 @@ jobs:
     name: pin freshness
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    # A newer upstream release is information, not a broken build: report it
+    # as a neutral check instead of failing the run until the pin is bumped.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - name: Check the pin against upstream
