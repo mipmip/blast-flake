@@ -95,6 +95,10 @@ verifies its sha256 and the version inside it, and only then rewrites
 Review the diff and commit it. Nothing is written when the hash or the version
 disagrees with the manifest.
 
+You usually do not have to run this by hand: the scheduled `update-pin` job in
+CI runs it weekly and opens a pull request from `auto/update-hyai-pin` when
+upstream has published a newer release. Review and merge that PR.
+
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs two jobs:
@@ -102,9 +106,11 @@ disagrees with the manifest.
 - **check** (`nix flake check`) on every push and pull request, scoped to
   `x86_64-linux`. `aarch64-linux` and `aarch64-darwin` are not built in CI; they
   are validated by building on those systems.
-- **freshness** weekly and on demand (`./scripts/update.sh --check`). It fails
-  when upstream has published a version newer than the pin. It writes nothing and
-  opens no pull request; bumping stays a manual, reviewed change.
+- **update-pin** weekly and on demand. It runs `./scripts/update.sh` and opens a
+  pull request from `auto/update-hyai-pin` when upstream has published a newer
+  version; when the pin is current it does nothing. The job has `contents: write`
+  and `pull-requests: write`; every other job keeps the default read-only token.
+  Bump PRs are reviewed and merged by a human, never auto-merged.
 
 ## Development
 

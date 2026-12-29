@@ -20,9 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README documenting installation, that no coding agent is bundled, and how to
   update the pin.
 - A CI workflow running `nix flake check` on every push and pull request, scoped
-  to `x86_64-linux`, and a scheduled job that reports when the pin falls behind
-  upstream without failing the run (`continue-on-error`), so a fresh upstream
-  release shows as a neutral check until the pin is bumped.
+  to `x86_64-linux`, and a scheduled `update-pin` job that runs
+  `scripts/update.sh` and opens a pull request when upstream has published a
+  newer release. When the pin is current the job changes nothing.
 
 ### Changed
 
