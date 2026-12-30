@@ -35,3 +35,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `scripts/update.sh`).
 - `nix flake check` now builds the package and verifies that it reports the
   pinned version, replacing the placeholder coverage check from project setup.
+
+### Fixed
+
+- `blast run opencode` no longer fails with
+  `EACCES ... /home/pim/.cache/hyai/opencode/brand/themes` on the second launch.
+  blast re-copies its `opencode-brand` plugin into the user cache on every
+  launch with `fs.cpSync`, which copies the source modes; Nix store files are
+  read-only, so the second launch could not overwrite the first launch's
+  read-only cache copy. The package now patches `copyOf` (see
+  `pkgs/patches/copyof-staging.patch`) to copy through a staging dir and
+  rename into place.
