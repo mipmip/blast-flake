@@ -1,0 +1,30 @@
+--- src/adapters/opencode.js	2026-12-30 16:41:55.085869095 +0100
++++ src/adapters/opencode.js	2026-12-30 16:42:00.919852973 +0100
+@@ -322,7 +322,26 @@
+ /** A copy of one of our plugin folders in blast's cache, for an OpenCode that reads none under node_modules. */
+ function copyOf(source, dir, name) {
+   const copy = path.join(dir, name);
+-  fs.cpSync(source, copy, { recursive: true, preserveTimestamps: true });
++  const staging = copy + '.tmp-' + process.pid;
++  fs.cpSync(source, staging, { recursive: true, preserveTimestamps: true });
++  const chmodR = (p) => {
++    fs.chmodSync(p, 0o755);
++    for (const e of fs.readdirSync(p, { withFileTypes: true })) {
++      const c = path.join(p, e.name);
++      if (e.isDirectory()) chmodR(c); else fs.chmodSync(c, 0o644);
++    }
++  };
++  if (fs.existsSync(copy)) {
++    chmodR(copy);
++    fs.rmSync(copy, { recursive: true, force: true });
++  }
++  try {
++    fs.renameSync(staging, copy);
++  } catch (error) {
++    if (!fs.existsSync(copy)) throw error;
++    chmodR(staging);
++    fs.rmSync(staging, { recursive: true, force: true });
++  }
+   return copy;
+ }
+ 

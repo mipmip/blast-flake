@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     chmod +x $out/lib/blast/bin/blast.js
     patchShebangs $out/lib/blast/bin
 
+    patch -p0 -d $out/lib/blast < ${./patches/copyof-staging.patch}
+
     makeWrapper $out/lib/blast/bin/blast.js $out/bin/blast \
       --prefix PATH : ${lib.makeBinPath [ nodejs ]}
 
