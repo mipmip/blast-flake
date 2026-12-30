@@ -1,6 +1,6 @@
 # blast-flake
 
-A Nix flake that installs [blast](https://hostyourai.com/code/), the HostYourAI
+A Nix flake that installs [blast](https://github.com/hostyourai/blast), the HostYourAI
 command line: a coding agent in your terminal, on open-weights models served
 from the EU.
 
@@ -8,7 +8,7 @@ Upstream ships the CLI as a tarball on their own website, installed with a
 `curl | sh` script that calls `npm install -g`. This flake packages that same
 tarball so it lands in the Nix store and in a profile instead.
 
-Current version: **0.39.3**, pinned in [`pkgs/sources.json`](pkgs/sources.json).
+The current version is recorded in [`pkgs/sources.json`](pkgs/sources.json).
 
 ## Install
 
@@ -43,10 +43,57 @@ Use it as a flake input, with the overlay:
 }
 ```
 
-Or take the package directly, without the overlay:
+For NixOS, add the flake input and install the package in a module:
 
 ```nix
-environment.systemPackages = [ blast-flake.packages.${system}.blast ];
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    blast-flake.url = "github:mipmip/blast-flake";
+  };
+
+  outputs = { nixpkgs, blast-flake, ... }: {
+    nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        ({ pkgs, ... }: {
+          environment.systemPackages = [
+            blast-flake.packages.${pkgs.stdenv.hostPlatform.system}.blast
+          ];
+        })
+      ];
+    };
+  };
+}
+```
+
+For home-manager, install it with `home.packages`:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    home-manager.url = "github:nix-community/home-manager";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    blast-flake.url = "github:mipmip/blast-flake";
+  };
+
+  outputs = { nixpkgs, home-manager, blast-flake, ... }: {
+    homeConfigurations.pim = home-manager.lib.homeManagerConfiguration {
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      modules = [
+        ({ pkgs, ... }: {
+          home.username = "pim";
+          home.homeDirectory = "/home/pim";
+          home.stateVersion = "26.11";
+          home.packages = [
+            blast-flake.packages.${pkgs.stdenv.hostPlatform.system}.blast
+          ];
+        })
+      ];
+    };
+  };
+}
 ```
 
 Supported systems: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
@@ -122,6 +169,6 @@ nix fmt            # format the nix files
 
 ## Licence
 
-The packaged CLI is MIT, copyright HostYourAI B.V.; see
-[their LICENSE](https://hostyourai.com/cli/hostyourai-code-0.39.3.tgz) inside the
-tarball. The packaging in this repository is MIT as well, see [LICENSE](LICENSE).
+The packaged CLI is MIT, copyright HostYourAI B.V.; see their LICENSE inside
+the packaged tarball. The packaging in this repository is MIT as well, see
+[LICENSE](LICENSE).
