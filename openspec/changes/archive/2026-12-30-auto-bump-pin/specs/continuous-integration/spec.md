@@ -1,4 +1,13 @@
-## MODIFIED Requirements
+## REMOVED Requirements
+
+### Requirement: A stale pin is surfaced on a schedule
+
+**Reason**: Replaced by the auto-bump job: a newer upstream release now opens
+a pull request instead of failing a report-only job.
+**Migration**: No action needed; the scheduled `update-pin` job in
+`.github/workflows/ci.yml` replaces the old freshness report.
+
+## ADDED Requirements
 
 ### Requirement: A newer upstream release opens a bump pull request
 
