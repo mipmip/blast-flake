@@ -36,7 +36,7 @@ the bump job a second file for no isolation benefit.
 ### Decision: `peter-evans/create-pull-request@v7` for the pull request
 
 The action commits the working-tree change on a dedicated branch
-(`auto/update-hyai-pin`), opens or updates the PR, and exits 0 doing nothing when
+(`auto/update-blast-pin`), opens or updates the PR, and exits 0 doing nothing when
 the pin did not change, which keeps the scheduled run green when upstream is
 quiet. It uses the default `GITHUB_TOKEN`, so no PAT or extra secret is
 stored.
@@ -51,7 +51,7 @@ on push/PR keeps a read-only token.
 ### Decision: Title and commit message carry the version
 
 The bump step records `jq -r .version pkgs/sources.json` as a step output; the
-PR title and commit message are `Update hyai pin to <version>`, matching the
+PR title and commit message are `Update blast pin to <version>`, matching the
 existing manual commit convention.
 
 ### Decision: Fail the run on real errors only

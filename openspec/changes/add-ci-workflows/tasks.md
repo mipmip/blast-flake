@@ -27,6 +27,6 @@
 
 ## 4. Close the loop
 
-- [x] 4.1 Move bean `hyai-flake-6axl` to `in-progress` and add
+- [x] 4.1 Move bean `blast-flake-6axl` to `in-progress` and add
       `openspec-link: openspec/changes/add-ci-workflows` to its frontmatter;
       verify the frontmatter parses and the status changed

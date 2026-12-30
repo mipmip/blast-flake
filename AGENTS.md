@@ -1,11 +1,11 @@
-# hyai-flake
+# blast-flake
 
-A Nix flake that installs the HostYourAI command line tool, `hyai`. The point of
+A Nix flake that installs the HostYourAI command line tool, `blast`. The point of
 the repository is distribution, not the tool itself: it pins a version of the
 CLI, builds or unpacks it reproducibly, and exposes it as `packages.default`, an
 overlay and a `nix run` app for every supported system.
 
-How `hyai` ships is still open. It may be a prebuilt release artifact, a source
+How `blast` ships is still open. It may be a prebuilt release artifact, a source
 build, or a package on a public registry, and that answer decides which Nix
 builder the derivation uses. Milestone 02 settles it before any derivation gets
 written.
@@ -19,7 +19,7 @@ committed.
 ```bash
 nix flake check            # gate: build, tests, coverage
 nix develop                # dev shell
-nix run .                  # run the packaged hyai CLI (lands in milestone 02)
+nix run .                  # run the packaged blast CLI (lands in milestone 02)
 nix fmt                    # format the tree
 
 beans list --ready         # what is ready to pick up
@@ -31,8 +31,8 @@ scripts/ship-change.sh <change-name> [commit-subject]
 
 ## Beans
 
-When I refer to issues like hyai-flake-rn3b checkout the task
-in @.beans/hyai-flake-rn3b-*.md
+When I refer to issues like blast-flake-rn3b checkout the task
+in @.beans/blast-flake-rn3b-*.md
 
 In this project we will use these tasks as epics for making openspec proposals.
 

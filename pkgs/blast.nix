@@ -10,7 +10,7 @@ let
   source = builtins.fromJSON (builtins.readFile ./sources.json);
 in
 stdenv.mkDerivation (finalAttrs: {
-  pname = "hyai";
+  pname = "blast";
   version = source.version;
 
   src = fetchurl {
@@ -30,17 +30,17 @@ stdenv.mkDerivation (finalAttrs: {
 
     tarballVersion=$(node -p "require('./package.json').version")
     if [ "$tarballVersion" != "${finalAttrs.version}" ]; then
-      echo "hyai: the pin records ${finalAttrs.version} but the tarball contains $tarballVersion" >&2
+      echo "blast: the pin records ${finalAttrs.version} but the tarball contains $tarballVersion" >&2
       exit 1
     fi
 
-    mkdir -p $out/lib/hyai
-    cp -r bin src package.json $out/lib/hyai/
-    cp LICENSE README.md CHANGELOG.md THIRD_PARTY_NOTICES.md $out/lib/hyai/
-    chmod +x $out/lib/hyai/bin/hyai.js
-    patchShebangs $out/lib/hyai/bin
+    mkdir -p $out/lib/blast
+    cp -r bin src package.json $out/lib/blast/
+    cp LICENSE README.md CHANGELOG.md THIRD_PARTY_NOTICES.md $out/lib/blast/
+    chmod +x $out/lib/blast/bin/blast.js
+    patchShebangs $out/lib/blast/bin
 
-    makeWrapper $out/lib/hyai/bin/hyai.js $out/bin/hyai \
+    makeWrapper $out/lib/blast/bin/blast.js $out/bin/blast \
       --prefix PATH : ${lib.makeBinPath [ nodejs ]}
 
     runHook postInstall
@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://hostyourai.com";
     changelog = "https://hostyourai.com/code/changelog";
     license = lib.licenses.mit;
-    mainProgram = "hyai";
+    mainProgram = "blast";
     platforms = lib.platforms.unix;
     sourceProvenance = [ lib.sourceTypes.fromSource ];
   };

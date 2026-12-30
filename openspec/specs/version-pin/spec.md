@@ -1,7 +1,7 @@
 # version-pin Specification
 
 ## Purpose
-Keeps the packaged version of `hyai` traceable to what upstream published, by
+Keeps the packaged version of `blast` traceable to what upstream published, by
 pinning from their own release manifest rather than from a number typed by hand,
 and by making a version bump a single reproducible command.
 

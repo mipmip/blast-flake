@@ -1,6 +1,6 @@
 ## Why
 
-Nothing verifies a pushed commit and nothing notices when the pinned hyai
+Nothing verifies a pushed commit and nothing notices when the pinned blast
 version falls behind upstream. The pin and the build are only checked by hand, so
 a broken tree can be merged and a stale pin can go unnoticed indefinitely.
 
@@ -10,7 +10,7 @@ a broken tree can be merged and a stale pin can go unnoticed indefinitely.
   every push and pull request, limited to `x86_64-linux`.
 - Add a scheduled freshness workflow that runs `scripts/update.sh --check` and
   fails when upstream has published a version newer than the pinned one.
-- Link this change to bean `hyai-flake-6axl` and move that bean to in-progress.
+- Link this change to bean `blast-flake-6axl` and move that bean to in-progress.
 
 Out of scope: darwin CI runners, a binary cache (cachix), and automatic version
 bump pull requests. The pin stays a manual `scripts/update.sh` run that a human
@@ -31,7 +31,7 @@ reviews and merges.
 ## Impact
 
 - New `.github/workflows/` files.
-- Bean `hyai-flake-6axl` (epic "CI and version bumps"), parent milestone
-  `hyai-flake-463u`.
+- Bean `blast-flake-6axl` (epic "CI and version bumps"), parent milestone
+  `blast-flake-463u`.
 - No change to `flake.nix`, `pkgs/`, or `scripts/update.sh`; CI calls what is
   already there.

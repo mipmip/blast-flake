@@ -1,7 +1,7 @@
 ## Purpose
 
 Keeps every push and pull request validated by the flake's own checks, and
-surfaces on a schedule when the pinned hyai version falls behind upstream.
+surfaces on a schedule when the pinned blast version falls behind upstream.
 
 ## ADDED Requirements
 

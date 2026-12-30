@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 created_at: 2026-10-12T16:30:44Z
 updated_at: 2026-10-12T19:30:00Z
-parent: hyai-flake-463u
+parent: blast-flake-463u
 openspec-link: openspec/changes/add-ci-workflows
 ---
 

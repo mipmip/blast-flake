@@ -17,7 +17,7 @@ and the tarball version before writing anything, so it can run unattended.
   read-only token.
 - Update the `continuous-integration` spec: a newer upstream release SHALL open a
   bump pull request instead of failing a report-only job.
-- Link this change to bean `hyai-flake-6axl`.
+- Link this change to bean `blast-flake-6axl`.
 
 Out of scope: merging the bump pull request automatically (a human reviews and
 merges it), changing `scripts/update.sh`, `flake.nix` or `pkgs/`, darwin
@@ -37,5 +37,5 @@ runners, and a binary cache.
   needed.
 - README and CHANGELOG describe the automatic bump.
 - No change to `flake.nix`, `pkgs/`, or `scripts/update.sh`.
-- Bump pull requests arrive from branch `auto/update-hyai-pin` and run the
+- Bump pull requests arrive from branch `auto/update-blast-pin` and run the
   `check` job like any other pull request, so a bad pin cannot merge green.

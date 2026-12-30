@@ -1,5 +1,5 @@
 {
-  description = "Nix flake that installs the HostYourAI (hyai) CLI";
+  description = "Nix flake that installs the HostYourAI (blast) CLI";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -20,20 +20,20 @@
     in
     {
       overlays.default = final: _prev: {
-        hyai = final.callPackage ./pkgs/hyai.nix { };
+        blast = final.callPackage ./pkgs/blast.nix { };
       };
 
       packages = forAllSystems (pkgs: rec {
-        hyai = pkgs.callPackage ./pkgs/hyai.nix { };
-        default = hyai;
+        blast = pkgs.callPackage ./pkgs/blast.nix { };
+        default = blast;
       });
 
       apps = forAllSystems (pkgs: rec {
-        hyai = {
+        blast = {
           type = "app";
-          program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.hyai}/bin/hyai";
+          program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.blast}/bin/blast";
         };
-        default = hyai;
+        default = blast;
       });
 
       formatter = forAllSystems (
@@ -65,28 +65,28 @@
       checks = forAllSystems (
         pkgs:
         let
-          hyai = self.packages.${pkgs.stdenv.hostPlatform.system}.hyai;
+          blast = self.packages.${pkgs.stdenv.hostPlatform.system}.blast;
         in
         {
-          package = hyai;
+          package = blast;
 
-          version = pkgs.runCommand "check-hyai-version" { } ''
+          version = pkgs.runCommand "check-blast-version" { } ''
             export HOME="$TMPDIR/home"
             mkdir -p "$HOME"
 
-            reported="$(${hyai}/bin/hyai --version)"
+            reported="$(${blast}/bin/blast --version)"
             if [ "$reported" != "${source.version}" ]; then
-              echo "hyai --version printed '$reported', the pin records '${source.version}'" >&2
+              echo "blast --version printed '$reported', the pin records '${source.version}'" >&2
               exit 1
             fi
 
-            ${hyai}/bin/hyai help > /dev/null
+            ${blast}/bin/blast help > /dev/null
 
             touch $out
           '';
 
           format = pkgs.runCommand "check-format" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
-            nixfmt --check ${./flake.nix} ${./pkgs/hyai.nix}
+            nixfmt --check ${./flake.nix} ${./pkgs/blast.nix}
             touch $out
           '';
 

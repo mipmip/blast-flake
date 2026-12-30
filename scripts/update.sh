@@ -10,7 +10,7 @@
 #          pin is out of date. Intended for CI.
 set -euo pipefail
 
-MANIFEST_URL="${HYAI_MANIFEST_URL:-https://hostyourai.com/cli/latest.json}"
+MANIFEST_URL="${BLAST_MANIFEST_URL:-https://hostyourai.com/cli/latest.json}"
 
 ROOT="$(git rev-parse --show-toplevel)"
 PIN="$ROOT/pkgs/sources.json"
